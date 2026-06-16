@@ -1,98 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
+<com.google.android.material.card.MaterialCardView
     android:id="@+id/match_card"
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/md_theme_light_outline"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-<androidx.appcompat.widget.LinearLayoutCompat
-    android:orientation="horizontal"
-    android:background="@color/drawColor"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content">
-    <TextView
-        android:textAlignment="center"
-        android:textColor="@color/cardview_light_background"
-        android:layout_weight="0.3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/home"
-        android:gravity="center_horizontal" />
-    <TextView
-        android:textColor="@color/cardview_light_background"
-        android:textAlignment="center"
-        android:layout_weight="0.3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/draw"
-        android:gravity="center_horizontal" />
-    <TextView
-        android:textColor="@color/cardview_light_background"
-        android:textAlignment="center"
-        android:layout_weight="0.5"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/away"
-        android:gravity="center_horizontal" />
-</androidx.appcompat.widget.LinearLayoutCompat>
-
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:background="@color/drawColor"
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-        <TextView
-            android:textColor="@color/cardview_light_background"
-            android:id="@+id/homeOdds"
-            android:layout_weight="0.3"
-            android:textAlignment="center"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="5.40"
-            android:gravity="center_horizontal" />
-        <TextView
-            android:textColor="@color/cardview_light_background"
-            android:textAlignment="center"
-            android:id="@+id/drawOdds"
-            android:layout_weight="0.3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="3.00"
-            android:gravity="center_horizontal" />
-        <TextView
-            android:textColor="@color/cardview_light_background"
-            android:textAlignment="center"
-            android:id="@+id/awayOdds"
-            android:layout_weight="0.5"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="1.80"
-            android:gravity="center_horizontal" />
-    </androidx.appcompat.widget.LinearLayoutCompat>
-        <androidx.appcompat.widget.LinearLayoutCompat
-            android:background="@color/drawColor"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:animateLayoutChanges="true">
+        
+        <!-- Header -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+            
             <TextView
-                android:textColor="@color/cardview_light_background"
-                android:layout_weight="0.5"
-                android:textAlignment="center"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Home"
+                android:textAppearance="@style/TextAppearance.App.Caption"
+                android:gravity="center" />
+            
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Draw"
+                android:textAppearance="@style/TextAppearance.App.Caption"
+                android:gravity="center" />
+            
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Away"
+                android:textAppearance="@style/TextAppearance.App.Caption"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- Odds Values -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+            
+            <com.google.android.material.chip.Chip
+                android:id="@+id/homeOdds"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="5.40"
+                android:textAppearance="@style/TextAppearance.App.OddsValue"
+                style="@style/Widget.Material3.Chip.Suggestion" />
+            
+            <com.google.android.material.chip.Chip
+                android:id="@+id/drawOdds"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="4dp"
+                android:text="3.00"
+                android:textAppearance="@style/TextAppearance.App.OddsValue"
+                style="@style/Widget.Material3.Chip.Suggestion" />
+            
+            <com.google.android.material.chip.Chip
+                android:id="@+id/awayOdds"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="1.80"
+                android:textAppearance="@style/TextAppearance.App.OddsValue"
+                style="@style/Widget.Material3.Chip.Suggestion" />
+        </LinearLayout>
+        
+        <!-- Pick Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pick :"
-                android:gravity="center_horizontal" />
-            <TextView
-                android:background="@color/winColor"
-                android:layout_weight="0.5"
-                android:textAlignment="center"
+                android:text="Best Pick: "
+                android:textAppearance="@style/TextAppearance.App.Caption"
+                android:layout_marginEnd="8dp" />
+            
+            <com.google.android.material.chip.Chip
+                android:id="@+id/bestPick"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_horizontal" />
-        </androidx.appcompat.widget.LinearLayoutCompat>
+                android:text="Away"
+                android:chipBackgroundColor="@color/odds_win"
+                android:textColor="@color/white"
+                style="@style/Widget.Material3.Chip.Suggestion" />
+        </LinearLayout>
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

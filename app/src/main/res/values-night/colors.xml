@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">@color/md_theme_dark_primary</color>
+    <color name="colorPrimaryDark">@color/md_theme_dark_primary</color>
+    <color name="colorAccent">#03DAC5</color>
+    <color name="winColor">@color/odds_win</color>
+    <color name="drawColor">@color/md_theme_dark_outline</color>
+    <color name="default_background">@color/md_theme_dark_background</color>
+    <color name="toolbar_boarder">@color/md_theme_dark_outline</color>
+</resources>

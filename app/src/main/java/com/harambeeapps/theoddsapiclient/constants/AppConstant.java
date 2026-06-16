@@ -1,12 +1,14 @@
 package com.harambeeapps.theoddsapiclient.constants;
 
+import com.harambeeapps.theoddsapiclient.BuildConfig;
+
 /**
  * Created by 2ndgengod on 9/28/2020.
  */
 
 public class AppConstant {
     public static final String BASE_URL ="https://api.the-odds-api.com/";
-    public static final String APIKEY ="78f6a87ed434540592ee6a524e1aebc0";
+    public static final String APIKEY = BuildConfig.THE_ODDS_API_KEY;
     public static final String BUNDLE_KEY_DIALOG_FRAGMENT = "dialog_fragment";
     public static final int CLICK_COUNT = 2;
     public static final String BUNDLE_KEY_EXIT_OPTION = "exit";
