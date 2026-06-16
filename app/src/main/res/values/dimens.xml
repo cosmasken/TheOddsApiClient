@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="margin_100dp">100dp</dimen>
-    <dimen name="margin_20dp">20dp</dimen>
-    <dimen name="margin_10dp">10dp</dimen>
-    <dimen name="margin_40dp">40dp</dimen>
-    <dimen name="margin_15dp">15dp</dimen>
-    <dimen name="margin_55dp">55dp</dimen>
-    <dimen name="margin_6dp">6dp</dimen>
-    <dimen name="margin_8dp">8dp</dimen>
-    <dimen name="spacing">2dp</dimen>
+    <!-- Spacing -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    
+    <!-- Cards -->
+    <dimen name="card_corner_radius">12dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="card_margin">8dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    
+    <!-- Text sizes -->
+    <dimen name="text_size_caption">12sp</dimen>
+    <dimen name="text_size_body">14sp</dimen>
+    <dimen name="text_size_headline">18sp</dimen>
 </resources>

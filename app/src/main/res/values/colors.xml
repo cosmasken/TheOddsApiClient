@@ -1,16 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#6200EE</color>
-    <color name="colorPrimaryDark">#3700B3</color>
+    <!-- Material 3 Colors -->
+    <color name="md_theme_light_primary">#1976D2</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_surface">#FFFFFF</color>
+    <color name="md_theme_light_onSurface">#1C1B1F</color>
+    <color name="md_theme_light_background">#F8F9FA</color>
+    <color name="md_theme_light_outline">#E1E5E9</color>
+    
+    <!-- Dark theme colors -->
+    <color name="md_theme_dark_primary">#42A5F5</color>
+    <color name="md_theme_dark_onPrimary">#1C1B1F</color>
+    <color name="md_theme_dark_surface">#1E1E1E</color>
+    <color name="md_theme_dark_onSurface">#E6E1E5</color>
+    <color name="md_theme_dark_background">#121212</color>
+    <color name="md_theme_dark_outline">#424242</color>
+    
+    <!-- Odds specific colors -->
+    <color name="odds_win">#4CAF50</color>
+    <color name="odds_lose">#F44336</color>
+    <color name="odds_draw">#FF9800</color>
+    <color name="odds_background">#F5F5F5</color>
+    
+    <!-- Legacy -->
+    <color name="colorPrimary">#1976D2</color>
+    <color name="colorPrimaryDark">#1565C0</color>
     <color name="colorAccent">#03DAC5</color>
-    <color name="winColor">#22BB29</color>
-    <color name="drawColor">#7E7A7C</color>
-
-    <!--Common colors-->
+    <color name="winColor">#4CAF50</color>
+    <color name="drawColor">#757575</color>
+    
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="default_background">#EEEEEE</color>
-
-
-    <color name="toolbar_boarder">#e5e6ea</color>
+    <color name="default_background">#F8F9FA</color>
+    <color name="toolbar_boarder">#E1E5E9</color>
 </resources>
