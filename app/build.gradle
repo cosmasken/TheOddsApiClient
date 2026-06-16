@@ -13,6 +13,8 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        
+        buildConfigField "String", "THE_ODDS_API_KEY", "\"${project.findProperty('THE_ODDS_API_KEY') ?: 'YOUR_API_KEY_HERE'}\""
     }
 
     buildTypes {

@@ -1,0 +1,8 @@
+## This file contains machine-specific configuration for the build.
+# For details on syntax: https://gradle.org/userguide/build_environment.html#sec:project_properties
+
+# SDK Path
+sdk.dir=/path/to/your/android/sdk
+
+# The Odds API Key - Get yours from https://the-odds-api.com/
+THE_ODDS_API_KEY=your_api_key_here
