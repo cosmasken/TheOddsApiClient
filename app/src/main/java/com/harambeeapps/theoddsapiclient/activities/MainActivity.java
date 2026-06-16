@@ -117,6 +117,7 @@ public class MainActivity extends BaseActivity {
 
     @Override
     public void onBackPressed() {
+        super.onBackPressed();
         AppUtilities.tapPromptToExit(mActivity);
     }
 
@@ -160,7 +161,7 @@ public class MainActivity extends BaseActivity {
 
         mSportRecycler = (RecyclerView) findViewById(R.id.rvCategories);
         mSportRecycler.setLayoutManager(new GridLayoutManager(mActivity, 3, GridLayoutManager.VERTICAL, false));
-        int spacingInPixels = getResources().getDimensionPixelSize(R.dimen.spacing);
+        int spacingInPixels = getResources().getDimensionPixelSize(R.dimen.spacing_md);
         mSportRecycler.addItemDecoration(new SpacesItemDecoration(spacingInPixels));
         mSportAdapter = new HomeSportAdapter(mContext, mChildSportList);
         mSportRecycler.setAdapter(mSportAdapter);

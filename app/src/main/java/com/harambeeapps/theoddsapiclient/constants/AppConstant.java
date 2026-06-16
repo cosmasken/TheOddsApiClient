@@ -1,5 +1,7 @@
 package com.harambeeapps.theoddsapiclient.constants;
 
+import com.harambeeapps.theoddsapiclient.BuildConfig;
+
 /**
  * Created by 2ndgengod on 9/28/2020.
  */

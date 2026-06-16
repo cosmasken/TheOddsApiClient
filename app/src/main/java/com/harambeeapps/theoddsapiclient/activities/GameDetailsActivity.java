@@ -71,7 +71,7 @@ public  class GameDetailsActivity extends BaseActivity {
         setContentView(R.layout.gamedetails);
         mGameRecyclerview = (RecyclerView) findViewById(R.id.gameRecyclerview);
         mGameRecyclerview.setLayoutManager(new LinearLayoutManager(mActivity, LinearLayoutManager.VERTICAL, false));
-        int spacingInPixels = getResources().getDimensionPixelSize(R.dimen.spacing);
+        int spacingInPixels = getResources().getDimensionPixelSize(R.dimen.spacing_md);
         mGameAdapter = new GameAdapter(mContext, gameArrayList);
         mGameRecyclerview.setAdapter(mGameAdapter);
 

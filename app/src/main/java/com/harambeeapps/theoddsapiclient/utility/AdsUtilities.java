@@ -4,11 +4,15 @@ import android.app.Activity;
 import android.content.Context;
 import android.view.View;
 
+import androidx.annotation.NonNull;
+
 import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.InterstitialAd;
+import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.harambeeapps.theoddsapiclient.R;
 import com.harambeeapps.theoddsapiclient.constants.AppConstant;
 
@@ -23,7 +27,8 @@ public class AdsUtilities {
     private static int mClickCount = 2;
 
     private AdsUtilities(Context context) {
-        MobileAds.initialize(context);
+        MobileAds.initialize(context, initializationStatus -> {
+        });
     }
 
     public static AdsUtilities getInstance(Context context) {
@@ -43,13 +48,11 @@ public class AdsUtilities {
             mAdView.setAdListener(new AdListener() {
                 @Override
                 public void onAdLoaded() {
-                    super.onAdLoaded();
                     mAdView.setVisibility(View.VISIBLE);
                 }
 
                 @Override
-                public void onAdFailedToLoad(int errorCode) {
-                    super.onAdFailedToLoad(errorCode);
+                public void onAdFailedToLoad(@NonNull LoadAdError adError) {
                     mAdView.setVisibility(View.GONE);
                 }
             });
@@ -60,22 +63,30 @@ public class AdsUtilities {
         if (!mDisableInterstitialAd) {
             mClickCount++;
             if (mClickCount >= AppConstant.CLICK_COUNT) {
-                mInterstitialAd = new InterstitialAd(activity);
-                mInterstitialAd.setAdUnitId(activity.getResources().getString(R.string.interstitial_ad_unit_id));
                 AdRequest adRequest = new AdRequest.Builder().build();
-                mInterstitialAd.loadAd(adRequest);
+                InterstitialAd.load(activity, activity.getResources().getString(R.string.interstitial_ad_unit_id), adRequest,
+                        new InterstitialAdLoadCallback() {
+                            @Override
+                            public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
+                                mInterstitialAd = interstitialAd;
+                            }
+
+                            @Override
+                            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                                mInterstitialAd = null;
+                            }
+                        });
             }
         }
     }
 
-    public boolean showFullScreenAd() {
+    public boolean showFullScreenAd(Activity activity) {
         if (!mDisableInterstitialAd) {
             if (mInterstitialAd != null) {
-                if (mInterstitialAd.isLoaded()) {
-                    mInterstitialAd.show();
-                    mClickCount = 0;
-                    return true;
-                }
+                mInterstitialAd.show(activity);
+                mInterstitialAd = null;
+                mClickCount = 0;
+                return true;
             }
         }
         return false;
